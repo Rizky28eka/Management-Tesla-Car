@@ -1,43 +1,84 @@
-# Tesla Car Management UI (Flutter)
+<div align="right">
 
-An animated Flutter dashboard for controlling an electric car, inspired by EV companion apps. Built with `AnimationController` and SVG assets.
+**English** · [Bahasa Indonesia](README.id.md)
 
-📸 [See it on Instagram](https://www.instagram.com/p/CzGiA47yG6S/)
+</div>
 
-## Screens (bottom navigation)
+# Setrum: animated electric car companion app
 
-| Tab | What it shows |
-|---|---|
-| Lock | Tap each door to lock or unlock it, with animated lock icons |
-| Battery | Animated battery level and charging status |
-| Temperature | Cool / heat mode switch with glow effect and temperature control |
-| Tyres | Pressure (psi) and temperature cards for all four tyres, low-pressure warning |
+[![Flutter](https://img.shields.io/badge/Flutter-02569B?style=flat-square&logo=flutter&logoColor=white)](#tech-stack)
+[![Dart](https://img.shields.io/badge/Dart-0175C2?style=flat-square&logo=dart&logoColor=white)](#tech-stack)
 
-## Tech
+Setrum is a companion app for an electric car. One screen switches between lock, charge, temperature and tyre views, and each switch animates the car image and the controls around it.
 
-Flutter 3.13 (via [FVM](https://fvm.app)) · Dart · `flutter_svg`
+**Product form:** a mobile app for Android and iOS. It is an animation study inspired by EV companion apps, not connected to any car.
 
-## Run locally
+## Table of contents
+
+- [Background](#background)
+- [Features](#features)
+- [Architecture](#architecture)
+- [Tech stack](#tech-stack)
+- [Testing](#testing)
+- [Status](#status)
+- [Getting started](#getting-started)
+- [Author](#author)
+
+## Background
+
+Companion apps show state changes, such as doors locking or the battery charging, through motion. This project builds those transitions by hand with AnimationController and SVG assets.
+
+## Features
+
+**Controls**
+- Lock and unlock doors, bonnet and boot.
+- Battery charge view.
+- Temperature with cool and heat modes.
+- Tyre pressure view.
+
+**Motion**
+- Animated transitions between tabs with AnimationController.
+
+## Architecture
+
+```mermaid
+flowchart LR
+    U["User"] --> S["Flutter screens"]
+    S --> W["Shared widgets and theme"]
+    S --> D["Sample data in Dart<br/>no back end"]
+```
+
+## Tech stack
+
+| Layer | Technology |
+| --- | --- |
+| Language and framework | Flutter, Dart (SDK `>=2.12.0 <3.0.0`) |
+| Interface | flutter_svg |
+
+## Testing
+
+No project tests yet. The only test is the counter test that `flutter create` generates, and it does not match this app.
+
+## Status
+
+A UI slicing project for practice and portfolio. Screens run on static sample data: there is no back end, real sign-in or payment, and the code is not production ready.
+
+## Getting started
+
+### Requirements
+
+- Flutter 2.0 (Dart SDK `>=2.12.0 <3.0.0`). Flutter 3.10 and newer ship Dart 3, so raise the SDK constraint in `pubspec.yaml` first to build with a current Flutter.
+
+### Run
 
 ```bash
-git clone https://github.com/Rizky28eka/Management-Tesla-Car.git
-cd Management-Tesla-Car
+git clone https://github.com/Rizky28eka/setrum.git
+cd setrum
 flutter pub get
 flutter run
 ```
 
-## Structure
-
-```
-lib/home_controller.dart        state for doors, tabs, temperature, tyres
-lib/pages/home_screen.dart      main screen and animations
-lib/pages/components/           battery, door lock, temp, tyre widgets
-lib/models/TyrePsi.dart         tyre data model
-assets/icons, assets/images     SVG icons and glow images
-```
-
 ## Author
 
-Made by **Rizky Eka Haryadi** · [heyeka.io](https://heyeka.io) · [GitHub](https://github.com/Rizky28eka)
-
-If this helped you, a ⭐ on the repo is appreciated.
+**Rizky Eka Haryadi**  
+[GitHub](https://github.com/Rizky28eka) · [LinkedIn](https://www.linkedin.com/in/rizky28eka/) · [Portfolio](https://heyeka.io)
